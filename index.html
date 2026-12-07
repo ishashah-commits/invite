@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tiny reminder 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- shared teddy drawing -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="teddy" viewBox="0 0 100 112">
+      <circle cx="22" cy="22" r="14" fill="#c98f63"/><circle cx="22" cy="22" r="7" fill="#f3c9a5"/>
+      <circle cx="78" cy="22" r="14" fill="#c98f63"/><circle cx="78" cy="22" r="7" fill="#f3c9a5"/>
+      <ellipse cx="50" cy="86" rx="27" ry="24" fill="#c98f63"/>
+      <ellipse cx="50" cy="90" rx="15" ry="14" fill="#f3d9bd"/>
+      <ellipse cx="24" cy="80" rx="9" ry="14" fill="#c98f63" transform="rotate(20 24 80)"/>
+      <ellipse cx="76" cy="80" rx="9" ry="14" fill="#c98f63" transform="rotate(-20 76 80)"/>
+      <ellipse cx="35" cy="107" rx="11" ry="6" fill="#b47c52"/><ellipse cx="65" cy="107" rx="11" ry="6" fill="#b47c52"/>
+      <circle cx="50" cy="45" r="30" fill="#c98f63"/>
+      <ellipse cx="50" cy="56" rx="13" ry="10" fill="#f3d9bd"/>
+      <ellipse cx="50" cy="52" rx="4.5" ry="3.2" fill="#5a3b45"/>
+      <path d="M50 55v3M44 59q6 5 12 0" stroke="#5a3b45" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="39" cy="41" r="3.6" fill="#5a3b45"/><circle cx="61" cy="41" r="3.6" fill="#5a3b45"/>
+      <circle cx="40" cy="39.8" r="1.2" fill="#fff"/><circle cx="62" cy="39.8" r="1.2" fill="#fff"/>
+      <circle cx="30" cy="53" r="5" fill="#ff9fb8" opacity=".55"/><circle cx="70" cy="53" r="5" fill="#ff9fb8" opacity=".55"/>
+    </symbol>
+    <symbol id="bow" viewBox="0 0 40 24">
+      <path d="M20 12L3 3v18zM20 12l17-9v18z" fill="#ff7aa2"/><circle cx="20" cy="12" r="4" fill="#e85a8a"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 32 30">
+      <path d="M16 29C4 20 1 14 1 9a7.5 7.5 0 0 1 15-2 7.5 7.5 0 0 1 15 2c0 5-3 11-15 20z" fill="#ff7aa2"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="floaters" id="floaters" aria-hidden="true"></div>
+
+<main>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+  <!-- Page 1: gentle reminder -->
+  <section class="card" data-step="1">
+    <svg class="art" viewBox="0 0 260 130" role="img" aria-label="Two teddy bears holding a heart">
+      <use href="#teddy" x="30" y="10" width="95" height="105"/>
+      <use href="#teddy" x="135" y="10" width="95" height="105"/>
+      <use href="#bow" x="158" y="14" width="40" height="24"/>
+      <use class="beat" href="#heart" x="112" y="2" width="36" height="34"/>
+    </svg>
+    <h1>Hi <span class="guest">Taral</span> 💌</h1>
+    <p class="lead">A tiny, teeny reminder: you haven't replied to my invitation yet. 🥺</p>
+    <div class="buttons">
+      <button class="yes next">Oops, I know 🙈</button>
+      <button class="yes alt next">I was about to! 😅</button>
+    </div>
+  </section>
+
+  <!-- Page 2: still waiting -->
+  <section class="card hidden" data-step="2">
+    <svg class="art" viewBox="0 0 260 130" role="img" aria-label="A teddy bear waiting with a letter">
+      <use href="#teddy" x="82" y="8" width="96" height="106"/>
+      <rect x="140" y="82" width="46" height="32" rx="4" fill="#fff" stroke="#ff7aa2" stroke-width="2.5"/>
+      <path d="M140 84l23 17 23-17" fill="none" stroke="#ff7aa2" stroke-width="2.5"/>
+      <use class="beat" href="#heart" x="153" y="94" width="20" height="19"/>
+      <text x="196" y="40" font-family="Baloo 2, sans-serif" font-size="26" fill="#e85a8a" class="wiggle">?</text>
+      <text x="62" y="30" font-family="Baloo 2, sans-serif" font-size="20" fill="#ffb3c6" class="wiggle">&#9825;</text>
+    </svg>
+    <h1>Your teddy is waiting&hellip;</h1>
+    <p class="lead">I'm still sitting by the door with my fingers crossed. 🧸</p>
+    <div class="buttons">
+      <button class="yes next">Aww, okay 💖</button>
+      <button class="yes alt next">Show me the plan 👀</button>
+    </div>
+  </section>
+
+  <!-- Page 3: the invitation (with a No that gets cutely annoying) -->
+  <section class="card hidden" data-step="3" id="askCard">
+    <svg class="art" viewBox="0 0 260 130" role="img" aria-label="Two teddy bears cuddling">
+      <use href="#teddy" x="48" y="14" width="95" height="105"/>
+      <use href="#teddy" x="117" y="14" width="95" height="105"/>
+      <use href="#bow" x="141" y="18" width="40" height="24"/>
+      <use class="beat" href="#heart" x="112" y="0" width="36" height="34"/>
+      <g class="tears" fill="#7cc4ff">
+        <path class="tear" d="M85 58q-4 6 0 9q4-3 0-9z"/>
+        <path class="tear t2" d="M106 58q-4 6 0 9q4-3 0-9z"/>
+      </g>
+    </svg>
+    <h1 id="askTitle">Please say yes?</h1>
+    <p class="lead" id="askText">Lunch on <b class="d12">12th December</b> until dinner on <b class="d13">13th December</b>.</p>
+    <p class="small" id="askSmall">Leave whenever you like after that. 🌙</p>
+    <div class="buttons">
+      <button class="yes next" id="yesBtn">Yes, I'll come 💖</button>
+      <button class="no" id="noBtn">No 😔</button>
+    </div>
+  </section>
+
+  <!-- Final: thank you -->
+  <section class="card hidden" data-step="4">
+    <svg class="art" viewBox="0 0 260 130" role="img" aria-label="Two teddy bears hugging with hearts">
+      <use href="#teddy" x="62" y="14" width="95" height="105"/>
+      <use href="#teddy" x="103" y="14" width="95" height="105"/>
+      <use href="#bow" x="127" y="18" width="40" height="24"/>
+      <use class="beat" href="#heart" x="30" y="30" width="24" height="22"/>
+      <use class="beat d2" href="#heart" x="208" y="24" width="28" height="26"/>
+      <use class="beat" href="#heart" x="120" y="0" width="22" height="20"/>
+    </svg>
+    <h1>Yaaay! Thank you! 🎉</h1>
+    <div class="ticket">
+      <p>🍽️ <b class="d12">12th December</b>, lunch</p>
+      <p>🎊 <b class="d13">13th December</b>, function and dinner</p>
+    </div>
+    <p>See you soon, <span class="guest">Taral</span>! 💌<br><span class="sign">&mdash; <span id="hostName">Isha</span></span></p>
+    <a class="reply" id="replyLink" href="#" target="_blank" rel="noopener">Tell me you're coming 💬</a>
+  </section>
+</main>
+
+<script data-goatcounter="https://ishashah.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
